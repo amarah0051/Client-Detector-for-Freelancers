@@ -2,14 +2,18 @@ import express from 'express';
 import Anthropic from '@anthropic-ai/sdk';
 import dotenv from 'dotenv';
 import crypto from 'crypto';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 dotenv.config();
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const app = express();
 const client = new Anthropic();
 
 app.use(express.json());
-app.use(express.static('public'));
+app.use(express.static(path.join(__dirname, 'public')));
 
 const SYSTEM_PROMPT = `You are a strict, intelligent client qualification agent for freelancers. Your job is to filter out bad clients and highlight serious ones. Be critical and realistic, not polite.
 
